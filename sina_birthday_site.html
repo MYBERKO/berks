@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sina Dressler</title>
+  <style>
+    :root{
+      --bg:#f8f4ee;
+      --paper:#fffdf9;
+      --ink:#2f2a26;
+      --muted:#786d64;
+      --line:#e7ddd2;
+      --accent:#b7895b;
+      --accent-dark:#986c42;
+      --shadow:0 18px 45px rgba(72, 53, 34, 0.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(183,137,91,.10), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(183,137,91,.08), transparent 25%),
+        var(--bg);
+      line-height:1.7;
+    }
+    .wrap{
+      width:min(920px, calc(100% - 32px));
+      margin:0 auto;
+    }
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:56px 0 40px;
+    }
+    .card{
+      width:100%;
+      background:rgba(255,253,249,.80);
+      backdrop-filter: blur(8px);
+      border:1px solid rgba(231,221,210,.95);
+      border-radius:32px;
+      box-shadow:var(--shadow);
+      padding:56px 44px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(135deg, rgba(183,137,91,.05), transparent 28%),
+        linear-gradient(315deg, rgba(183,137,91,.05), transparent 24%);
+      pointer-events:none;
+    }
+    .eyebrow{
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-size:.78rem;
+      margin:0 0 16px;
+    }
+    h1,h2,h3{
+      font-weight:500;
+      line-height:1.15;
+      margin:0;
+    }
+    h1{
+      font-size:clamp(2.7rem, 7vw, 5.3rem);
+      margin-bottom:14px;
+    }
+    .subtitle{
+      font-size:clamp(1.05rem, 2.5vw, 1.28rem);
+      color:var(--muted);
+      max-width:680px;
+      margin:0 0 34px;
+    }
+    .hero-text{
+      max-width:730px;
+      font-size:1.12rem;
+    }
+    .hero-text p{margin:0 0 18px}
+    .hero-text .lead{
+      font-size:1.25rem;
+      line-height:1.75;
+      color:#3e362f;
+    }
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 20px;
+      border-radius:999px;
+      text-decoration:none;
+      transition:.2s ease;
+      font-size:1rem;
+      border:1px solid var(--line);
+    }
+    .btn.primary{
+      background:var(--accent);
+      color:white;
+      border-color:transparent;
+    }
+    .btn.primary:hover{background:var(--accent-dark); transform:translateY(-1px)}
+    .btn.secondary{
+      color:var(--ink);
+      background:rgba(255,255,255,.75);
+    }
+    .btn.secondary:hover{background:white; transform:translateY(-1px)}
+    main{
+      padding:0 0 72px;
+    }
+    section{
+      margin:24px 0;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:34px 30px;
+      box-shadow:0 8px 24px rgba(72, 53, 34, 0.05);
+    }
+    section h2{
+      font-size:clamp(1.55rem, 3vw, 2.25rem);
+      margin-bottom:16px;
+    }
+    section p{
+      margin:0 0 16px;
+      font-size:1.08rem;
+    }
+    .quote{
+      font-size:1.3rem;
+      color:#443930;
+      padding:6px 0 10px;
+      font-style:italic;
+    }
+    .memories{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+    .memory{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px 16px;
+      background:#fff;
+      min-height:110px;
+    }
+    .memory span{
+      display:block;
+      font-size:.8rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .reasons{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+    .reason{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(180deg, #fff, #fdf9f3);
+    }
+    .playlist-box{
+      padding:24px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(180deg, #fffdf9 0%, #fcf7ef 100%);
+      margin-top:20px;
+    }
+    .playlist-label{
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-size:.76rem;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .playlist-title{
+      font-size:1.35rem;
+      margin-bottom:10px;
+    }
+    .playlist-link{
+      word-break:break-word;
+      color:var(--accent-dark);
+      text-decoration:none;
+    }
+    .playlist-link:hover{text-decoration:underline}
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:24px 12px 16px;
+      font-size:1rem;
+    }
+    .small-note{
+      margin-top:10px;
+      font-size:.96rem;
+      font-style:italic;
+    }
+    @media (max-width:700px){
+      .card{padding:34px 22px}
+      section{padding:26px 20px}
+      .hero{min-height:auto; padding-top:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="card">
+        <p class="eyebrow">A small corner of the internet, just for you</p>
+        <h1>Sina Dressler</h1>
+        <p class="subtitle">For your birthday, and for all the soft, unforgettable things that still stay with me.</p>
+
+        <div class="hero-text">
+          <p class="lead">There are some people you meet, and something settles quietly inside you. Not loudly, not all at once, but in a way that stays.</p>
+          <p>You are that kind of person.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://music.apple.com/de/playlist/sd/pl.u-Ymb0J1Pig8PBXrY?l=en" target="_blank" rel="noopener noreferrer">Open Your Playlist</a>
+            <a class="btn secondary" href="#letter">Read This</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="letter">
+        <h2>A Few Things I Wanted to Say</h2>
+        <p>I kept thinking about how to put this into words, and the truth is that there is no perfect way to say what a person means when they have simply become part of your inner world.</p>
+        <p>What I know is this: being around you feels easy in a way that is rare. Conversations never feel forced, silence never feels heavy, and time somehow moves both slowly and too fast at the same time.</p>
+        <p>I think about the simple things the most. Reading together. Taking tea. Talking late into the night about everything and nothing, as if the world could wait a little longer for us.</p>
+        <p>There is something very calm about you, but also something quietly exciting. You make ordinary moments feel like they matter, and that is not something everyone can do.</p>
+        <p>I miss having you in my arms.</p>
+        <p>Not in a dramatic way, and not in a way that asks anything from you, just in a quiet and honest way. The kind of missing that comes from knowing how beautiful something felt.</p>
+        <p>I have no bad memory of you. Not one. And somehow that says everything. No matter what, you are really special to me.</p>
+      </section>
+
+      <section>
+        <h2>The Little Things That Stay With Me</h2>
+        <div class="memories">
+          <div class="memory">
+            <span>Memory</span>
+            Reading together and letting the world become smaller for a while.
+          </div>
+          <div class="memory">
+            <span>Memory</span>
+            Tea shared slowly, with no need to rush the moment.
+          </div>
+          <div class="memory">
+            <span>Memory</span>
+            Late-night conversations that somehow could hold everything.
+          </div>
+          <div class="memory">
+            <span>Memory</span>
+            The feeling of being close to you and wanting time to pause there.
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What Makes You Special</h2>
+        <p class="quote">Not in a loud way. Not in a borrowed way. Just in a real way.</p>
+        <div class="reasons">
+          <div class="reason">You make conversations feel natural, warm, and effortless.</div>
+          <div class="reason">You have a presence that is both calming and unforgettable.</div>
+          <div class="reason">You make ordinary moments feel fuller, softer, and more alive.</div>
+          <div class="reason">There is something about your energy that stays with me long after you are gone.</div>
+          <div class="reason">You feel rare in the best way: easy to be with, hard to forget.</div>
+          <div class="reason">No matter what, the thought of you remains gentle in my mind.</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Your Birthday Playlist</h2>
+        <p>I made you this playlist with Spanish, Italian, Ghanaian, German, and a few other sounds in it because that felt right for you. Warm, a little playful, a little emotional, and easy to stay in.</p>
+
+        <div class="playlist-box">
+          <div class="playlist-label">Apple Music</div>
+          <div class="playlist-title">A playlist for Sina</div>
+          <p style="margin-top:0;">Play it when you are relaxed, when you are smiling, or when you feel like staying in a moment a little longer.</p>
+          <p><a class="playlist-link" href="https://music.apple.com/de/playlist/sd/pl.u-Ymb0J1Pig8PBXrY?l=en" target="_blank" rel="noopener noreferrer">https://music.apple.com/de/playlist/sd/pl.u-Ymb0J1Pig8PBXrY?l=en</a></p>
+          <a class="btn primary" href="https://music.apple.com/de/playlist/sd/pl.u-Ymb0J1Pig8PBXrY?l=en" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>For Today</h2>
+        <p>Happy Birthday, Sina.</p>
+        <p>I hope today feels soft, warm, and beautiful in the quiet way that lasts. I hope you feel celebrated, appreciated, and surrounded by a little more light than usual.</p>
+        <p>And I hope this page makes you smile.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>Some things are better said quietly.</div>
+      <div class="small-note">Made with affection, and with beautiful memories in mind.</div>
+    </footer>
+  </div>
+</body>
+</html>
